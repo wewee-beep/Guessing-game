@@ -1,4 +1,4 @@
-
+function startGame() {
 
 let running = true; 
 
@@ -9,6 +9,7 @@ let min = 1;let max = 100;  let cultyname = "medium";
 
 if (difficulty === null){
     running = false;
+    
 } else {
     
     if (difficulty === "1"){
@@ -19,6 +20,10 @@ if (difficulty === null){
         max = 10000; cultyname = "extreme";
     }
 }
+
+
+if(running){
+
 
 
 // range
@@ -53,3 +58,15 @@ while(running){
         }
     }
 }
+
+while(running == false){ 
+    let playagain = window.prompt("press Enter to play again!")
+    if (playagain ==""){
+        startGame();
+    } else{
+        running = true;
+    }
+}
+}
+}
+startGame();
