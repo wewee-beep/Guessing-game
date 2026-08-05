@@ -1,16 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guess a number</title>
-   <!--Website built and designed by BossRye-->
-   <!--Site web conçu et réalisé par BossRye-->
-   <!--BossRye تم تصميم و تطوير الموقع من-->
+    <title>Guess a Number</title>
+    <link rel="stylesheet" href="style.css">
+
+
+
 </head>
-<body style="background-color: crimson;"> <!--I like crimson red.-->
-   
+
+<body>
+
+    <div class="game-container">
+
+        <h1>Guess The Number</h1>
+
+        <p id="difficultyText">
+            Choose difficulty level
+        </p>
+
+
+        <div class="difficulty-buttons">
+
+            <button onclick="startGame(10,'Easy')">
+                Easy
+            </button>
+
+            <button onclick="startGame(100,'Medium')">
+                Medium
+            </button>
+
+            <button onclick="startGame(1000,'Hard')">
+                Hard
+            </button>
+
+            <button onclick="startGame(10000,'Extreme')">
+                Extreme
+            </button>
+
+        </div>
+
+
+        <input type="number" id="guessInput" placeholder="Enter your guess" disabled>
+
+
+        <button id="guessBtn" onclick="checkGuess()" disabled>
+            Guess
+        </button>
+
+
+        <p id="result"></p>
+
+    </div>
+
+
+    <script src="index.js"></script>
+
 </body>
 
-<script src="index.js"></script>
 </html>

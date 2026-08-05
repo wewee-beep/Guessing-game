@@ -1,72 +1,78 @@
-function startGame() {
+let answer;
+let attempts = 0;
+let maxNumber;
+let difficultyName;
 
-let running = true; 
 
-let difficulty = window.prompt("Choose difficulty: 1 (Easy 1-10) | 2 (Medium 1-100) | 3 (Hard 1-1000) | 4 (Extreme 1-10000)");
+function startGame(max, name) {
+
+    maxNumber = max;
+    difficultyName = name;
+
+    answer = Math.floor(Math.random() * maxNumber) + 1;
+
+    attempts = 0;
 
 
-let min = 1;let max = 100;  let cultyname = "medium";
+    document.getElementById("difficultyText").innerHTML =
+        `${name} difficulty selected. Guess between 1 - ${max}`;
 
-if (difficulty === null){
-    running = false;
-    
-} else {
-    
-    if (difficulty === "1"){
-        max = 10; cultyname = "easy";
-    } else if(difficulty === "3"){
-        max = 1000; cultyname = "hard";
-    } else if (difficulty === "4"){ 
-        max = 10000; cultyname = "extreme";
+
+    document.getElementById("guessInput").disabled = false;
+    document.getElementById("guessBtn").disabled = false;
+
+
+    document.getElementById("result").innerHTML = "";
+
+    console.log(answer);
+
+}
+
+
+
+function checkGuess() {
+
+    let guess = Number(
+        document.getElementById("guessInput").value
+    );
+
+
+    let result = document.getElementById("result");
+
+
+    if (!guess || guess < 1 || guess > maxNumber) {
+
+        result.innerHTML =
+            `Enter number between 1 - ${maxNumber}`;
+
+        return;
     }
-}
 
 
-if(running){
+    attempts++;
 
 
+    if (guess < answer) {
 
-// range
-const diff = max - min                                      
-let answer = Math.floor(Math.random()* (diff + 1)) + min;
-console.log(answer);
-// --------------------------------------------------------------------------------------------
-let attempts = 0; 
-let guess;
+        result.innerHTML = "TOO LOW! TRY AGAIN";
 
-
-while(running){
-
-    guess = window.prompt(`Guess a number between ${min} - ${max}`)
-    guess = Number(guess);
-
-    if(isNaN(guess) || guess < min || guess > max){
-        window.alert("Please enter a valid number")
     }
 
-    else{
-        attempts++;
-        if(guess < answer){
-            window.alert("TOO LOW TRY AGAIN!")
-        }
-        else if(guess > answer){
-            window.alert("TOO HIGH TRY AGAIN!")
-        }
-        else{
-            window.alert(`CORRECT! the answer was ${answer}. It took you ${attempts} attempts in ${cultyname} difficulty`);
-            running = false;
-        }
-    }
-}
+    else if (guess > answer) {
 
-while(running == false){ 
-    let playagain = window.prompt("press Enter to play again!")
-    if (playagain ==""){
-        startGame();
-    } else{
-        running = true;
+        result.innerHTML = "TOO HIGH! TRY AGAIN";
+
     }
+
+    else {
+
+        result.innerHTML =
+            `🎉 Correct! Answer was ${answer}. 
+        Attempts: ${attempts} (${difficultyName})`;
+
+        document.getElementById("guessInput").disabled = true;
+        document.getElementById("guessBtn").disabled = true;
+
+    }
+
 }
-}
-}
-startGame();
